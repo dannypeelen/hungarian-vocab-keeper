@@ -156,16 +156,25 @@ type AllStats = Record<Language, AppStats>;
 // ═════════════════════════════════════════════════════════════
 // HOME
 // ═════════════════════════════════════════════════════════════
+const EMPTY_CARDS: AllCards = { hungarian: [], french: [], italian: [] };
+const EMPTY_STATS: AllStats = { hungarian: defaultStats(), french: defaultStats(), italian: defaultStats() };
+
 export default function Home() {
-  const [allCards, setAllCards] = useState<AllCards>(() => {
-    migrateIfNeeded();
-    return { hungarian: loadCards('hungarian'), french: loadCards('french'), italian: loadCards('italian') };
-  });
-  const [allStats, setAllStats] = useState<AllStats>(() => ({
-    hungarian: loadStats('hungarian'), french: loadStats('french'), italian: loadStats('italian'),
-  }));
+  // Card/stat state is loaded from localStorage after mount (not in useState's
+  // lazy initializer) so the server-rendered HTML and the first client render
+  // agree — reading localStorage during the initializer caused a hydration
+  // mismatch (server sees no `window`, client sees real data), which made
+  // counts and progress bars flash to 0 before React re-rendered the tree.
+  const [allCards, setAllCards] = useState<AllCards>(EMPTY_CARDS);
+  const [allStats, setAllStats] = useState<AllStats>(EMPTY_STATS);
   const [language, setLanguage] = useState<Language>('hungarian');
   const [view, setView] = useState<View>('review');
+
+  useEffect(() => {
+    migrateIfNeeded();
+    setAllCards({ hungarian: loadCards('hungarian'), french: loadCards('french'), italian: loadCards('italian') });
+    setAllStats({ hungarian: loadStats('hungarian'), french: loadStats('french'), italian: loadStats('italian') });
+  }, []);
 
   const updateCards = useCallback((lang: Language, fn: (prev: VocabCard[]) => VocabCard[]) => {
     setAllCards(prev => {
