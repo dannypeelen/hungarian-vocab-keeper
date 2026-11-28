@@ -194,7 +194,6 @@ export const SEED_CARDS: VocabCard[] = [
   hu('kilátásba helyezni vmit', 'to hold out the prospect of something', ['vonzat', 'phrase'], 'Bérememelést helyeztek kilátásba.', 'They held out the prospect of a pay raise.'),
   hu('szóba jönni', 'to come into question / be a possibility', ['phrase', 'vonzat'], 'Ez a megoldás nem jöhet szóba.', 'This solution is out of the question.'),
   hu('napirendre kerülni', 'to be put on the agenda', ['phrase'], 'A kérdés napirendre került.', 'The question was put on the agenda.'),
-  hu('kézzel fogható', 'tangible / palpable', ['phrase', 'adjective'], 'Kézzel fogható eredményeket ért el.', 'She achieved tangible results.', 'Lit: graspable by hand'),
   hu('állást foglalni vmi mellett/ellen', 'to take a position for/against something', ['vonzat', 'phrase'], 'Nyíltan állást foglalt az ügyben.', 'He openly took a position on the matter.'),
   hu('felszínre kerülni', 'to come to the surface / to light', ['phrase', 'verb'], 'Új bizonyítékok kerültek felszínre.', 'New evidence came to light.'),
   hu('nyomást gyakorolni vkire', 'to exert pressure on someone', ['vonzat', 'phrase'], 'Nyomást gyakoroltak a kormányra.', 'They exerted pressure on the government.'),
@@ -287,13 +286,11 @@ export const SEED_CARDS: VocabCard[] = [
   hu('biztonság', 'safety / security', ['noun'], 'A gyerekek biztonsága az első.', 'The safety of the children comes first.'),
   hu('erő', 'strength / power / force', ['noun'], 'Összeszedte minden erejét.', 'She gathered all her strength.'),
   hu('gyengeség', 'weakness', ['noun'], 'Beismerni a gyengeségét bátorság.', 'Admitting weakness takes courage.'),
-  hu('egészség', 'health', ['noun'], 'Az egészség a legfontosabb.', 'Health is the most important thing.'),
   hu('betegség', 'illness / disease / sickness', ['noun'], 'Súlyos betegségből lábalt fel.', 'She recovered from a serious illness.'),
   hu('fájdalom', 'pain / ache / grief', ['noun'], 'A fájdalom elviselhető volt.', 'The pain was bearable.'),
   hu('öröm', 'joy / pleasure / delight', ['noun'], 'Öröm volt látni.', 'It was a joy to see him.'),
   hu('bánat', 'sorrow / grief / sadness', ['noun'], 'Bánat ülte meg az arcát.', 'Sorrow settled on her face.'),
   hu('szégyen', 'shame / embarrassment', ['noun'], 'Szégyennel töltötte el a vallomás.', 'The confession filled him with shame.'),
-  hu('büszkeség', 'pride', ['noun'], 'Nagy büszkeséggel töltötte el a siker.', 'The success filled her with great pride.'),
   hu('kapcsolat', 'relationship / connection / contact', ['noun'], 'Jó kapcsolatot ápol a szomszédaival.', 'He maintains a good relationship with his neighbors.'),
   hu('bizalom', 'trust / confidence', ['noun'], 'A bizalom megalapozza a jó együttműködést.', 'Trust forms the basis of good collaboration.'),
   hu('tisztelet', 'respect / honor', ['noun'], 'Kölcsönös tiszteleten alapul a barátságuk.', 'Their friendship is based on mutual respect.'),
@@ -301,7 +298,6 @@ export const SEED_CARDS: VocabCard[] = [
   hu('igazságosság', 'justice / fairness', ['noun'], 'Igazságosságot követelnek.', 'They demand justice.'),
   hu('távolság', 'distance', ['noun'], 'Nagy távolságra van egymástól.', 'They are far apart from each other.'),
   hu('súly', 'weight / gravity / burden', ['noun'], 'A döntés súlya nyomasztotta.', 'The weight of the decision weighed on him.'),
-  hu('hangulat', 'mood / atmosphere / vibe', ['noun'], 'Kellemes hangulat volt az összejövetelen.', 'There was a pleasant atmosphere at the gathering.'),
   hu('felelősség', 'responsibility', ['noun'], 'Nagy felelősséget vállalt magára.', 'He took on a great responsibility.'),
   hu('szándék', 'intention / intent', ['noun'], 'Jó szándékkal tette.', 'He did it with good intentions.'),
 
@@ -309,18 +305,11 @@ export const SEED_CARDS: VocabCard[] = [
   // HUNGARIAN NEW — ADJECTIVES (35 new)
   // ══════════════════════════════════════════════════════════
   hu('szorgalmas', 'hardworking / diligent', ['adjective'], 'Szorgalmas tanuló.', 'A hardworking student.'),
-  hu('lusta', 'lazy', ['adjective'], 'Ne légy lusta!', 'Don\'t be lazy!'),
   hu('bátor', 'brave / courageous', ['adjective'], 'Bátor döntés volt.', 'It was a brave decision.'),
   hu('gyáva', 'cowardly', ['adjective'], 'Gyáva visszalépés volt.', 'It was a cowardly retreat.'),
-  hu('okos', 'smart / clever / intelligent', ['adjective'], 'Okos megoldást talált.', 'She found a clever solution.'),
-  hu('buta', 'stupid / dumb / foolish', ['adjective'], 'Buta kérdés nincs.', 'There\'s no such thing as a stupid question.'),
-  hu('ügyes', 'skillful / deft / clever', ['adjective'], 'Ügyes a kezével.', 'He is skillful with his hands.'),
   hu('ügyetlen', 'clumsy / awkward', ['adjective'], 'Ügyetlen mozdulat volt.', 'It was a clumsy move.'),
   hu('figyelmes', 'attentive / considerate / thoughtful', ['adjective'], 'Figyelmes vendég volt.', 'He was a considerate guest.'),
   hu('figyelmetlen', 'inattentive / careless / inconsiderate', ['adjective'], 'Figyelmetlen hibák.', 'Careless mistakes.'),
-  hu('udvarias', 'polite / courteous', ['adjective'], 'Udvarias visszautasítás.', 'A polite refusal.'),
-  hu('udvariatlan', 'impolite / rude', ['adjective'], 'Udvariatlan viselkedés.', 'Rude behavior.'),
-  hu('kedves', 'kind / sweet / dear', ['adjective'], 'Kedves gesztus volt.', 'It was a kind gesture.'),
   hu('barátságos', 'friendly / amicable', ['adjective'], 'Barátságos fogadtatás.', 'A friendly reception.'),
   hu('ellenséges', 'hostile / unfriendly', ['adjective'], 'Ellenséges légkör.', 'A hostile atmosphere.'),
   hu('őszinte', 'honest / sincere', ['adjective'], 'Legyen őszinte hozzám!', 'Be honest with me!'),
@@ -332,7 +321,6 @@ export const SEED_CARDS: VocabCard[] = [
   hu('hanyag', 'negligent / sloppy / careless', ['adjective'], 'Hanyag munkavégzés.', 'Sloppy workmanship.'),
   hu('takarékos', 'frugal / thrifty', ['adjective'], 'Takarékos életmód.', 'A frugal lifestyle.'),
   hu('szerény', 'modest / humble', ['adjective'], 'Szerény ember maradt a siker ellenére.', 'He remained a modest person despite his success.'),
-  hu('büszke', 'proud', ['adjective'], 'Büszke az eredményeire.', 'She is proud of her achievements.'),
   hu('alázatos', 'humble / meek / submissive', ['adjective'], 'Alázatos hozzáállás.', 'A humble attitude.'),
   hu('arrogáns', 'arrogant', ['adjective'], 'Arrogáns viselkedés.', 'Arrogant behavior.'),
   hu('féltékeny', 'jealous (in a relationship)', ['adjective'], 'Féltékeny a barátjára.', 'She is jealous of her partner.', 'Specifically romantic jealousy'),
@@ -340,62 +328,30 @@ export const SEED_CARDS: VocabCard[] = [
   hu('nagylelkű', 'generous / magnanimous', ['adjective'], 'Nagylelkű ajánlat.', 'A generous offer.'),
   hu('fukar', 'stingy / miserly', ['adjective'], 'Fukar ember.', 'A stingy person.'),
   hu('vidám', 'cheerful / merry / jolly', ['adjective'], 'Vidám hangulat.', 'A cheerful mood.'),
-  hu('komoly', 'serious / grave / solemn', ['adjective'], 'Komoly kérdés.', 'A serious question.'),
   hu('derűs', 'serene / sunny / cheerful', ['adjective'], 'Derűs kilátás.', 'A serene outlook.'),
   hu('közvetlen', 'direct / informal / approachable', ['adjective'], 'Közvetlen stílus.', 'A direct, informal style.'),
 
   // ══════════════════════════════════════════════════════════
   // HUNGARIAN NEW — CONVERSATIONAL PHRASES (30 new)
   // ══════════════════════════════════════════════════════════
-  hu('Minden rendben.', 'Everything is fine. / All good.', ['phrase'], 'Aggódsz? Minden rendben van.', 'You\'re worried? Everything is fine.'),
-  hu('Szóval...', 'So... / Well...', ['phrase', 'conjunction'], 'Szóval, mit gondolsz erről?', 'So, what do you think about this?'),
-  hu('Tudod mit?', 'You know what?', ['phrase'], 'Tudod mit? Inkább maradjunk itthon.', 'You know what? Let\'s stay home instead.'),
-  hu('Pontosan!', 'Exactly! / Precisely!', ['phrase'], 'Pontosan erről van szó!', 'That\'s exactly what it\'s about!'),
-  hu('Igazad van.', 'You are right.', ['phrase'], 'Igazad van, jobban kellett volna figyelni.', 'You are right, I should have paid more attention.'),
-  hu('Teljesen igaz.', 'Absolutely true. / Completely right.', ['phrase'], 'Teljesen igaz, amit mondasz.', 'What you\'re saying is absolutely true.'),
-  hu('Mi a helyzet?', 'What\'s the situation? / What\'s up?', ['phrase'], 'Mi a helyzet a projekttel?', 'What\'s the situation with the project?'),
   hu('Hogy áll a dolog?', 'How are things going? / How\'s it going?', ['phrase'], 'Hogy áll a dolog a vizsgával?', 'How are things going with the exam?'),
   hu('Lassan, de biztosan.', 'Slowly but surely.', ['phrase'], 'Lassan, de biztosan haladunk előre.', 'We\'re moving forward slowly but surely.'),
   hu('Majd elválik.', 'We\'ll see. / Time will tell.', ['phrase'], 'Sikerül? Majd elválik.', 'Will it work? Time will tell.'),
   hu('Ne aggódj!', 'Don\'t worry!', ['phrase'], 'Ne aggódj, megoldjuk!', 'Don\'t worry, we\'ll sort it out!'),
   hu('Eltúlzod.', 'You\'re exaggerating.', ['phrase'], 'Eltúlzod a dolgot, nem is olyan rossz.', 'You\'re exaggerating, it\'s not that bad.'),
-  hu('Mit gondolsz?', 'What do you think?', ['phrase'], 'Mit gondolsz erről az ötletről?', 'What do you think about this idea?'),
-  hu('Ez jó ötlet!', 'That\'s a good idea!', ['phrase'], 'Menjünk moziba — ez jó ötlet!', 'Let\'s go to the cinema — that\'s a good idea!'),
-  hu('Nem rossz.', 'Not bad.', ['phrase'], 'Az eredmény? Nem rossz.', 'The result? Not bad.'),
   hu('Semmi különös.', 'Nothing special.', ['phrase'], 'Mi újság? Semmi különös.', 'What\'s new? Nothing special.'),
-  hu('Hogy ne!', 'Yeah right! / As if!', ['phrase'], 'Ő segít? Hogy ne!', 'He\'ll help? Yeah right!', 'Sarcastic/ironic'),
-  hu('Csak viccelem.', 'I\'m just joking.', ['phrase'], 'Ne vedd komolyan, csak viccelem.', 'Don\'t take it seriously, I\'m just joking.'),
   hu('Komolyan mondom!', 'I\'m being serious! / I mean it!', ['phrase'], 'Komolyan mondom, gondolkozz el rajta.', 'I\'m serious, think about it.'),
   hu('Kicsit sem zavar.', 'It doesn\'t bother me at all.', ['phrase'], 'A zaj? Kicsit sem zavar.', 'The noise? It doesn\'t bother me at all.'),
   hu('Érdemes megszívlelni.', 'Worth taking to heart. / Worth heeding.', ['phrase'], 'Ez egy bölcs tanács, érdemes megszívlelni.', 'This is wise advice, worth taking to heart.'),
   hu('Közel jár az igazsághoz.', 'Close to the truth.', ['phrase'], 'A feltételezése közel jár az igazsághoz.', 'Her assumption is close to the truth.'),
-  hu('Vigyázz magadra!', 'Take care of yourself!', ['phrase'], 'Vigyázz magadra, viszontlátásra!', 'Take care of yourself, goodbye!'),
-  hu('Sok szerencsét!', 'Good luck!', ['phrase'], 'Sok szerencsét a vizsgához!', 'Good luck on your exam!'),
-  hu('Hajrá!', 'Go for it! / Come on! / You can do it!', ['phrase'], 'Hajrá, sikerülni fog!', 'Go for it, you\'ll make it!'),
-  hu('Szép napot!', 'Have a nice day!', ['phrase'], 'Köszönöm, szép napot kívánok!', 'Thank you, have a nice day!'),
-  hu('Mindjárt jövök.', 'I\'ll be right back.', ['phrase'], 'Mindjárt jövök, egy pillanat.', 'I\'ll be right back, just a moment.'),
-  hu('Egy pillanat!', 'Just a moment! / One second!', ['phrase'], 'Egy pillanat, befejezem.', 'Just a moment, I\'ll finish up.'),
   hu('Úgy látom...', 'As I see it... / It seems to me...', ['phrase'], 'Úgy látom, a helyzet javult.', 'As I see it, the situation has improved.'),
-  hu('Ha jól értem...', 'If I understand correctly...', ['phrase'], 'Ha jól értem, holnapra kell elkészülni.', 'If I understand correctly, it needs to be done by tomorrow.'),
 
   // ══════════════════════════════════════════════════════════
   // HUNGARIAN NEW — EVERYDAY VERBS (15 new)
   // ══════════════════════════════════════════════════════════
-  hu('sétál', 'to walk / stroll', ['verb'], 'Minden reggel sétál a parkban.', 'She walks in the park every morning.'),
-  hu('fut', 'to run', ['verb'], 'Fut, hogy ne késsen el.', 'He runs so as not to be late.'),
-  hu('mosolyog', 'to smile', ['verb'], 'Mindig mosolyog.', 'She always smiles.'),
-  hu('nevet', 'to laugh', ['verb'], 'Hangosan nevetett a tréfán.', 'He laughed loudly at the joke.'),
-  hu('sír', 'to cry / weep', ['verb'], 'Sír az örömtől.', 'She is crying with joy.'),
   hu('kiabál', 'to shout / yell', ['verb'], 'Ne kiabálj, megértelek!', 'Don\'t shout, I can hear you!'),
   hu('suttog', 'to whisper', ['verb'], 'Suttogva mesélte el a titkot.', 'She whispered the secret.'),
-  hu('hallgat', 'to listen / to keep silent', ['verb'], 'Hallgat, nem szól semmit.', 'He keeps silent, says nothing.', 'Context determines meaning: listen vs. be silent'),
-  hu('dönt', 'to decide / make a decision', ['verb'], 'Gyorsan döntött.', 'She decided quickly.'),
-  hu('vár', 'to wait / to expect', ['verb'], 'Vár a busz megállójában.', 'He waits at the bus stop.'),
-  hu('siet', 'to hurry / rush', ['verb'], 'Sietek, mert késő van.', 'I\'m hurrying because it\'s late.'),
-  hu('segít', 'to help', ['verb'], 'Segít a barátjának a költözéssel.', 'She helps her friend with moving.'),
-  hu('elad', 'to sell', ['verb'], 'Eladta a régi autóját.', 'He sold his old car.'),
   hu('meggondolja magát', 'to change one\'s mind', ['verb', 'phrase'], 'Az utolsó pillanatban meggondolta magát.', 'At the last moment she changed her mind.'),
-  hu('magyaráz', 'to explain', ['verb'], 'Türelmesen magyarázza el a feladatot.', 'He patiently explains the task.'),
 
   // ══════════════════════════════════════════════════════════
   // HUNGARIAN — ACADEMIC POSTPOSITIONAL PHRASE STRUCTURES
@@ -572,7 +528,7 @@ export const SEED_CARDS: VocabCard[] = [
   hu('nagyvonalú', 'generous / magnanimous / broad-brush / grand', ['adjective'], 'Nagyvonalú gesztus volt a részéről.', 'It was a magnanimous gesture on his part.', 'Also: "broad-brush" when describing a non-detailed approach'),
   hu('alapos', 'thorough / in-depth / well-grounded', ['adjective'], 'Alapos vizsgálat nélkül nem lehet megalapozott ítéletet hozni.', 'Without a thorough examination, no well-founded verdict can be made.'),
   hu('felületes', 'superficial / cursory', ['adjective'], 'Felületes olvasatból téves következtetéseket vont le.', 'From a cursory reading, she drew incorrect conclusions.'),
-  hu('kézzelfogható', 'tangible / concrete / palpable', ['adjective'], 'Kézzelfogható eredmény nélkül az ígéretek üresek.', 'Without tangible results, promises are empty.'),
+  hu('kézzelfogható', 'tangible / palpable', ['adjective'], 'Kézzelfogható eredmény nélkül az ígéretek üresek.', 'Without tangible results, promises are empty.', 'Lit: graspable by hand'),
   hu('elvont', 'abstract / detached / removed from reality', ['adjective'], 'Az elvont fejtegetés elveszíti a nem szakmai olvasót.', 'The abstract exposition loses the non-specialist reader.'),
   hu('kifejező', 'expressive / eloquent / evocative', ['adjective'], 'Kifejező metaforával élt, ami azonnal megvilágította a problémát.', 'She used an evocative metaphor that immediately illuminated the problem.'),
   hu('visszafogott', 'restrained / understated / low-key', ['adjective'], 'Visszafogott stílusa ellenére a mondanivalója rendkívül erős.', 'Despite her restrained style, her message is extremely powerful.'),
@@ -591,8 +547,6 @@ export const SEED_CARDS: VocabCard[] = [
   // ══════════════════════════════════════════════════════════
   hu('hiszen', '"after all" / "because you see" / "but surely"', ['conjunction', 'adverb'], 'Hiszen ezt mindenki tudja.', 'After all, everyone knows this.', 'Implies the listener already knows or should concede the point. Softer than "mert". Very common in argument: "Hiszen ez nem más, mint..." = "After all, this is nothing but..."'),
   hu('mégiscsak', '"after all" / "come to think of it" / "it turns out"', ['adverb', 'phrase'], 'Mégiscsak igaza volt.', 'He was right after all.', 'Carries a note of mild surprise or concession — the outcome overturned expectations. Very Hungarian flavor.'),
-  hu('igazából', '"actually" / "to be honest" / "really" / "in truth"', ['adverb'], 'Igazából nem is értek egyet.', 'Actually, I don\'t agree.', 'The everyday spoken alternative to "valójában". Constant in podcasts. Like English "actually" used as a soft hedge or mild contradiction.'),
-  hu('amúgy', '"anyway" / "by the way" / "otherwise" / "as it happens"', ['adverb'], 'Amúgy mi a véleményed erről?', 'By the way, what\'s your take on this?', 'Colloquial and extremely common. Signals a topic shift, an aside, or "independent of what was just said". Partizán speakers use it constantly.'),
   hu('egyébként', '"by the way" / "anyway" / "incidentally" / "as it happens"', ['adverb'], 'Egyébként ez egy régi probléma.', 'Incidentally, this is an old problem.', 'Slightly more formal than "amúgy" but same function. Also means "otherwise/in other respects": "egyébként rendes ember" = "otherwise a decent person".'),
   hu('mondjuk', '"let\'s say" / "say" / "like" / hedging word in speech', ['adverb', 'phrase'], 'Mondjuk, ez nem a legjobb megoldás.', 'Well, let\'s say this isn\'t the best solution.', 'Used as a hedge or approximation marker — like English "like" or "say". "Mondjuk öt éve" = "say, five years ago". Constant in informal intellectual speech.'),
   hu('pláne', '"especially" / "all the more so" / "even more so"', ['adverb'], 'Ez nehéz, pláne ha nincs tapasztalatod.', 'This is difficult, especially if you have no experience.', 'Very colloquial, specifically Hungarian flavor. Intensifies a claim, often used after an already strong statement. "Pláne most" = "especially now".'),
@@ -656,10 +610,136 @@ export const SEED_CARDS: VocabCard[] = [
   hu('döcögős', 'bumpy / halting / jerky / stilted', ['adjective'], 'Döcögős előadás, de a tartalom megmentette.', 'A stilted presentation, but the content saved it.', 'Lit: from "döcög" (to jolt along); used for speech, processes, stories'),
   hu('csavaros', 'devious / convoluted / crafty / twisted', ['adjective'], 'Csavaros érvrendszer, amelyet nehéz követni.', 'A convoluted line of argument that is hard to follow.', 'More colloquial than "körmönfont"; can be admiring'),
   hu('kényszeres', 'compulsive / obsessive', ['adjective'], 'Kényszeres igazságkereső, soha nem adja fel.', 'A compulsive truth-seeker who never gives up.'),
-  hu('furcsa', 'strange / odd / weird / peculiar', ['adjective'], 'Furcsa érzés, de nem tudnám megmagyarázni.', 'A strange feeling, but I couldn\'t explain it.', 'One of the most basic and common adjectives — surprisingly absent until now'),
   hu('izgalmas', 'exciting / fascinating / thrilling', ['adjective'], 'Izgalmas kérdés, amelyre nincs egyszerű válasz.', 'A fascinating question with no easy answer.'),
-  hu('unalmas', 'boring / dull / tedious', ['adjective'], 'Unalmas vita, amelyből semmi sem következik.', 'A tedious debate that leads nowhere.'),
   hu('kapzsi', 'greedy / avaricious / grasping', ['adjective'], 'Kapzsi érdekek húzódnak a döntés mögött.', 'Greedy interests lie behind the decision.'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL/BESZÉLT: HIGH-FREQUENCY SPOKEN VERBS
+  // ══════════════════════════════════════════════════════════
+  hu('bejön (vkinek)', 'to appeal to, to like', ['verb', 'vonzat'], 'Bejön ez a hely.', 'I like this place.', '[beszélt] Also romantic: "Bejön az a csaj." = I\'m into that girl.'),
+  hu('összejön', 'to work out; to get together (romantically)', ['verb'], 'Nem jött össze.', 'It didn\'t work out.', '[beszélt] "Összejöttek." = They got together.'),
+  hu('belefér', 'there\'s room for it (time/budget/patience)', ['verb'], 'Belefér egy sör?', 'Is there time for a beer?', '[beszélt]'),
+  hu('megoldom', 'I\'ve got it, I\'ll handle it', ['verb'], 'Megoldom.', 'I\'ve got it.', '[beszélt] Extremely common — replaces a whole paragraph of explanation.'),
+  hu('lezavar', 'to knock out a task fast', ['verb'], 'Lezavarom a beadandót ma este.', 'I\'ll knock out the assignment tonight.', '[szleng]'),
+  hu('összedob', 'to throw together', ['verb'], 'Összedobok valamit vacsira.', 'I\'ll throw something together for dinner.', '[beszélt]'),
+  hu('benéz (vmit)', 'to misjudge, to screw up a read on something', ['verb', 'vonzat'], 'Benéztem a ZH-t.', 'I misread the test / I blew it.', '[szleng]'),
+  hu('elszúr', 'to mess up', ['verb'], 'Elszúrtam.', 'I messed up.', '[beszélt] Milder near-synonym "elcsesz" is mildly vulgar.'),
+  hu('kiakad', 'to freak out', ['verb'], 'Teljesen kiakadt.', 'He totally freaked out.', '[beszélt]'),
+  hu('kikészül', 'to be wrecked, to lose it', ['verb'], 'Kikészültem.', 'I\'m wrecked.', '[beszélt]'),
+  hu('ki van (vki)', 'to be done in, fed up, exhausted', ['phrase'], 'Ki vagyok.', 'I\'m cooked.', '[beszélt] Very high-frequency complaint.'),
+  hu('besokall', 'to hit one\'s limit', ['verb'], 'Besokalltam.', 'I hit my limit.', '[beszélt]'),
+  hu('lelép', 'to split, to bail', ['verb'], 'Lelépek.', 'I\'m off.', '[beszélt] Also "lelécel".'),
+  hu('elhúz (innen)', 'to clear off, to get out of somewhere', ['verb'], 'Húzzunk innen.', 'Let\'s get out of here.', '[beszélt]'),
+  hu('lóg', 'to hang out; to skip class', ['verb'], 'Lógtam az előadásról.', 'I skipped the lecture.', '[beszélt] "Lógunk egyet?" = Want to hang out?'),
+  hu('nyomjuk!', 'let\'s go / keep at it', ['phrase'], 'Nyomjuk!', 'Let\'s go!', '[beszélt] Also shouted on the volleyball court.'),
+  hu('rányomul (vkire)', 'to hit on someone; to push aggressively', ['verb', 'vonzat'], 'Rányomult a csajra.', 'He hit hard on the girl.', '[szleng]'),
+  hu('rákattan (vmire)', 'to get hooked on something', ['verb', 'vonzat'], 'Rákattantam egy sorozatra.', 'I got hooked on a series.', '[beszélt]'),
+  hu('lehúz (vkit)', 'to rip someone off', ['verb', 'vonzat'], 'Lehúztak a taxisok.', 'The taxi drivers ripped me off.', '[beszélt]'),
+  hu('megvág (vkit vmennyivel)', 'to hit someone up for money / overcharge', ['verb', 'vonzat'], 'Megvágtak öt rugóval.', 'They hit me up for five thousand forints.', '[szleng] "rugó" = 1,000 Ft, see below.'),
+  hu('beugrik', 'to drop by; also "it just came to me"', ['verb'], 'Beugrom hozzád.', 'I\'ll drop by your place.', '[beszélt] "Beugrott a neve." = His name just came to me.'),
+  hu('átdob / átküld', 'to send something over', ['verb'], 'Átdobod a jegyzetet?', 'Can you send over the notes?', '[beszélt]'),
+  hu('ráír (vkire)', 'to message someone', ['verb', 'vonzat'], 'Ráírok.', 'I\'ll message him.', '[beszélt]'),
+  hu('szól (vkinek)', 'to give someone a heads-up', ['verb', 'vonzat'], 'Szólj, ha ráérsz.', 'Let me know when you\'re free.', '[beszélt]'),
+  hu('dumál', 'to chat', ['verb'], 'Majd dumálunk.', 'We\'ll talk later.', '[beszélt]'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL/BESZÉLT: EATING, DRINKING, GOING OUT
+  // ══════════════════════════════════════════════════════════
+  hu('kajál', 'to eat', ['verb'], 'Kajálunk valamit?', 'Shall we grab something to eat?', '[beszélt]'),
+  hu('betol / benyom', 'to put away (food, a whole series)', ['verb'], 'Betoltam egy egész pizzát.', 'I put away a whole pizza.', '[szleng] Also: "Betoltam a szezont egy nap alatt." = I binged the whole season in a day.'),
+  hu('piál', 'to drink (alcohol)', ['verb'], 'Piálunk ma?', 'Are we drinking tonight?', '[beszélt/szleng] Safer, more neutral options: "sörözik / borozik / kocsmázik".'),
+  hu('berúg', 'to get drunk', ['verb'], 'Berúgtam.', 'I got drunk.', '[beszélt] Milder: "becsíp" = to get tipsy.'),
+  hu('másnapos', 'hungover', ['adjective'], 'Nagyon másnapos vagyok.', 'I\'m really hungover.', '[beszélt]'),
+  hu('kimozdul', 'to go out (of the house)', ['verb'], 'Kimozdulunk ma este?', 'Are we going out tonight?', '[beszélt]'),
+  hu('elszáll (a szerver)', 'to crash, go down (of a server)', ['verb'], 'Elszállt a szerver.', 'The server crashed.', '[szleng, tech]'),
+  hu('lekérdez', 'to query (a database)', ['verb'], 'Lekérdezzük az adatokat.', 'We\'ll query the data.', '[semleges, tech]'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — EGYETEM: BME ADMIN & COURSE VOCAB
+  // ══════════════════════════════════════════════════════════
+  hu('ZH (zárthelyi dolgozat)', 'in-semester midterm test', ['noun'], 'Van ZH-nk kedden.', 'We have a midterm on Tuesday.', 'Pronounced "zéhá." Passing it is usually required to sit the exam or get a megajánlott jegy.'),
+  hu('UV (utóvizsga)', 'retake exam', ['noun'], 'UV-znom kell ebből a tárgyból.', 'I have to retake this course\'s exam.', 'Needed if you scored below 2 in the normal exam period.'),
+  hu('beadandó', 'assignment, project to hand in', ['noun'], 'Le kell adnom a beadandót péntekig.', 'I have to hand in the assignment by Friday.'),
+  hu('gyakorlat / gyak', 'seminar, practice session', ['noun'], 'Ma van gyakorlatunk.', 'We have a seminar today.'),
+  hu('aláírás', 'the semester sign-off required to sit the exam', ['noun'], 'Még nincs meg az aláírásom ebből a tárgyból.', 'I still haven\'t got my sign-off for this course.'),
+  hu('megajánlott jegy', 'grade offered without sitting the exam', ['noun', 'phrase'], 'Kaptam megajánlott jegyet a ZH-k alapján.', 'I got an offered grade based on the midterms.'),
+  hu('tankör', 'assigned study group', ['noun'], 'A tankörünk pénteken találkozik.', 'Our study group meets on Friday.', '"tankörvezető" = the upperclassman who leads it.'),
+  hu('szorgalmi időszak', 'the in-term teaching period (~12 weeks)', ['noun', 'phrase'], 'A szorgalmi időszak vége felé közeledünk.', 'We\'re nearing the end of the term.', 'Runs from registration to the exam period; the vizsgaidőszak follows.'),
+  hu('gólya', 'freshman', ['noun'], 'Én is gólya vagyok idén.', 'I\'m also a freshman this year.', '"gólyatábor" = freshman camp, "gólyabál" = freshers\' ball.'),
+  hu('felveszi (a tárgyat)', 'to take, register for a course', ['verb', 'vonzat'], 'Felvettem az AI-t.', 'I took the AI course.'),
+  hu('leadja (a tárgyat)', 'to drop a course', ['verb', 'vonzat'], 'Leadtam a képfeldolgozást.', 'I dropped image processing.'),
+  hu('elhasal / megbukik', 'to flunk', ['verb'], 'Elhasaltam a vizsgán.', 'I flunked the exam.'),
+  hu('átcsúszik', 'to scrape through', ['verb'], 'Éppen átcsúsztam.', 'I just barely scraped through.', '[beszélt]'),
+  hu('puskázik', 'to cheat (on a test)', ['verb'], 'Ne puskázz a ZH-n!', 'Don\'t cheat on the test!', '[beszélt]'),
+  hu('magol / bemagol', 'to cram', ['verb'], 'Egész éjjel magoltam.', 'I crammed all night.', '[beszélt]'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL: PEOPLE (register + the biggest trap)
+  // ══════════════════════════════════════════════════════════
+  hu('csávó', 'guy, dude (third person)', ['noun'], 'Az a csávó ott.', 'That guy over there.', '[szleng]'),
+  hu('csaj', 'girl, woman (peer register)', ['noun'], 'Az a csaj a csoportból.', 'That girl from the group.', '[beszélt/szleng] Fine among peers, not for a professor.'),
+  hu('srác / srácok', 'guy(s); "you guys"', ['noun'], 'Sziasztok, srácok!', 'Hey, guys!', '[beszélt]'),
+  hu('pasi', 'guy, man (often a romantic interest)', ['noun'], 'Van egy pasija.', 'She has a guy she\'s seeing.', '[beszélt]'),
+  hu('öreg', 'man (vocative among male peers)', ['noun'], 'Öreg, ez brutál!', 'Man, that\'s insane!', '[szleng, male-marked]'),
+  hu('gyökér / balfék', 'idiot, useless one', ['noun'], 'Ne már, gyökér!', 'Come on, idiot!', '[szleng] Mild-to-medium insult.'),
+  hu('kolis / szobatárs / lakótárs', 'dorm-dweller / roommate / flatmate', ['noun'], 'A szobatársam BME-s.', 'My roommate is a BME student.', '[beszélt]'),
+  hu('évfolyamtárs / csoporttárs', 'classmate, coursemate', ['noun'], 'Ő az évfolyamtársam.', 'He\'s my classmate.', '[semleges]'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL: THINGS & PLACES
+  // ══════════════════════════════════════════════════════════
+  hu('cucc', 'stuff, things', ['noun'], 'Hozd a cuccaidat.', 'Bring your stuff.', '[beszélt]'),
+  hu('pia', 'booze, alcohol', ['noun'], 'Veszünk piát a bulira?', 'Should we buy booze for the party?', '[beszélt]'),
+  hu('meló', 'work, job', ['noun'], 'Sok a melóm mostanában.', 'I have a lot of work lately.', '[beszélt]'),
+  hu('koli', 'dorm', ['noun'], 'A koliban lakom.', 'I live in the dorm.', '[beszélt] Clipped from "kollégium."'),
+  hu('albi', 'rented flat', ['noun'], 'Albiban lakunk hárman.', 'The three of us live in a rented flat.', '[beszélt] Clipped from "albérlet."'),
+  hu('zsé / lóvé', 'money', ['noun'], 'Nincs zsém.', 'I\'m broke.', '[szleng]'),
+  hu('rugó', 'a thousand forints', ['noun'], 'Öt rugóba került.', 'It cost five thousand forints.', '[szleng] "öt rugó" = 5,000 Ft.'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL: ADJECTIVES, POSITIVE
+  // ══════════════════════════════════════════════════════════
+  hu('jó fej', 'decent, sound, a good sort (of a person)', ['adjective', 'phrase'], 'Nagyon jó fej a tanárunk.', 'Our teacher is a really sound person.', '[beszélt] Evergreen, zero risk.'),
+  hu('tök jó', 'really good', ['adjective', 'phrase'], 'Ez tök jó volt.', 'That was really good.', '[beszélt] The workhorse positive adjective.'),
+  hu('tuti', 'certain, reliable, for sure', ['adjective', 'adverb'], 'Tuti, hogy jön.', 'He\'s definitely coming.', '[beszélt]'),
+  hu('penge', 'sharp, excellent (of a person\'s skill)', ['adjective'], 'Penge vagy ebben!', 'You\'re sharp at this!', '[szleng]'),
+  hu('állat', 'awesome (as adjective or interjection)', ['adjective'], 'Állat volt a koncert!', 'The concert was awesome!', '[szleng]'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL: ADJECTIVES, NEGATIVE
+  // ══════════════════════════════════════════════════════════
+  hu('gáz', 'bad, awkward, a problem', ['adjective', 'noun'], 'Nagy gáz van.', 'There\'s a big problem.', '[beszélt] Also noun.'),
+  hu('para', 'scary, dodgy; also "worry" as a noun', ['adjective', 'noun'], 'Nincs para.', 'No worries.', '[beszélt] "Nincs para" is very high-frequency and useful.'),
+  hu('béna', 'clumsy, lame', ['adjective'], 'Béna mozdulat volt.', 'That was a lame move.', '[beszélt]'),
+  hu('uncsi', 'boring', ['adjective'], 'Ez az óra uncsi.', 'This class is boring.', '[beszélt]'),
+  hu('húzós', 'demanding, brutal (of a course, week, workout)', ['adjective'], 'Húzós volt a ZH.', 'The test was brutal.', '[beszélt]'),
+  hu('necces', 'dicey, touch and go', ['adjective'], 'Necces lesz, de meglesz.', 'It\'ll be dicey, but we\'ll manage.', '[beszélt]'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL: INTENSIFIERS & HEDGES
+  // ══════════════════════════════════════════════════════════
+  hu('full', 'very, totally (common under 30)', ['adverb'], 'Full necces.', 'Pretty dicey.', '[szleng]'),
+  hu('baromi / marha', 'bloody, damn (intensifier)', ['adverb'], 'Baromi fárasztó volt a nap.', 'The day was bloody exhausting.', '[beszélt]'),
+  hu('konkrétan', 'literally, used as an intensifier', ['adverb'], 'Konkrétan elaludtam az előadáson.', 'I literally fell asleep in the lecture.', '[beszélt]'),
+  hu('valszeg (valószínűleg)', 'probably (clipped)', ['adverb'], 'Valszeg ott leszek.', 'I\'ll probably be there.', '[beszélt]'),
+  hu('asszem (azt hiszem)', 'I think (clipped)', ['phrase'], 'Asszem holnap van.', 'I think it\'s tomorrow.', '[beszélt]'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL: STANCE PARTICLES
+  // ══════════════════════════════════════════════════════════
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL: INTERJECTIONS & BACKCHANNELS
+  // ══════════════════════════════════════════════════════════
+  hu('na ne!', 'no way!', ['phrase'], 'Na ne! Komolyan?', 'No way! Seriously?', '[beszélt] Surprise.'),
+  hu('ez szívás', 'that sucks', ['phrase'], 'Elkéstél a vizsgáról? Ez szívás.', 'You missed the exam? That sucks.', '[szleng]'),
+  hu('majd dumálunk', 'we\'ll talk (later) — a parting phrase', ['phrase'], 'Oké, majd dumálunk!', 'Okay, we\'ll talk later!', '[beszélt]'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — FIATAL: TRAPS & REGISTER NOTES
+  // ══════════════════════════════════════════════════════════
+  hu('izgatott', 'agitated, nervous — NOT "excited"', ['adjective'], 'Izgatott lett a vitától.', 'He got agitated from the argument.', 'CSAPDA: do not use for English "excited." Say "alig várom," "izgulok," or "pörgök rajta" instead.'),
+  hu('tetszik tudni...?', 'do you happen to know...? (deferential, warm form for elderly strangers)', ['phrase'], 'Tetszik tudni, merre van a posta?', 'Do you happen to know where the post office is?', '"Tetszikelés": deferential and warm, for elderly non-family (neighbour, shopkeeper) — not your own grandfather, who gets plain tegezés.'),
 
   // ══════════════════════════════════════════════════════════
   // FRENCH — CORE VERBS A2 (50)
