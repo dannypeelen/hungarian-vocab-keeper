@@ -740,6 +740,32 @@ export const SEED_CARDS: VocabCard[] = [
   // ══════════════════════════════════════════════════════════
   hu('izgatott', 'agitated, nervous — NOT "excited"', ['adjective'], 'Izgatott lett a vitától.', 'He got agitated from the argument.', 'CSAPDA: do not use for English "excited." Say "alig várom," "izgulok," or "pörgök rajta" instead.'),
   hu('tetszik tudni...?', 'do you happen to know...? (deferential, warm form for elderly strangers)', ['phrase'], 'Tetszik tudni, merre van a posta?', 'Do you happen to know where the post office is?', '"Tetszikelés": deferential and warm, for elderly non-family (neighbour, shopkeeper) — not your own grandfather, who gets plain tegezés.'),
+  hu('(a lába/karja/stb.) be van állva', 'to be sore, stiff (of a body part, after exertion)', ['phrase'], 'Be van állva a lábam a futás után.', 'My leg is sore after the run.', 'CSAPDA: looks identical to the slang below, but here the SUBJECT is a body part (3rd person "van") — ordinary soreness.'),
+  hu('be vagyok állva', 'to be high (on drugs) — NOT "I\'m sore"', ['phrase'], 'Totál be vagyok állva.', 'I\'m completely high.', '[szleng] CSAPDA: same construction as above, but said about YOURSELF in 1st person ("vagyok") it means stoned, not sore. Mind who/what the subject is.'),
+
+  // ══════════════════════════════════════════════════════════
+  // HUNGARIAN — VERB VARIANTS: BEFEKTET, SZED, HAJT, SZEREPEL, SZOKIK, ÁLL
+  // ══════════════════════════════════════════════════════════
+  hu('befektet vmibe', 'to invest (money, time, effort) in something', ['verb', 'vonzat'], 'Rengeteg időt fektetett a projektbe.', 'He invested a lot of time in the project.', 'Works for money and for time/energy alike.'),
+  hu('befektet vkit', 'to lay someone down, put someone to bed', ['verb'], 'Befektette a gyereket aludni.', 'She put the child down to sleep.', 'Same verb, literal sense — context (a person vs. money/time) tells the two apart.'),
+  hu('befektetés', 'investment', ['noun'], 'Ez egy kockázatos befektetés.', 'This is a risky investment.'),
+  hu('szed (vmit)', 'to pick, gather (fruit, flowers, mushrooms)', ['verb'], 'Epret szedtünk a kertben.', 'We picked strawberries in the garden.'),
+  hu('szedi a gyógyszert', 'to take medicine', ['verb', 'phrase'], 'Naponta kétszer szedem a gyógyszert.', 'I take the medicine twice a day.'),
+  hu('szedi a lábát', 'to get a move on, hurry up', ['phrase'], 'Szedd a lábad, elkésünk!', 'Get a move on, we\'ll be late!', '[beszélt] Literally "picks up one\'s foot."'),
+  hu('összeszedi magát', 'to pull oneself together, compose oneself', ['verb', 'phrase'], 'Nehezen szedte össze magát a hír után.', 'He had a hard time pulling himself together after the news.', '[beszélt]'),
+  hu('hajt (vmit)', 'to drive (a vehicle); to power, drive (a machine)', ['verb'], 'Ki hajtja a kocsit hazáig?', 'Who\'s driving the car home?'),
+  hu('hajt vmire', 'to hustle for, push hard toward something', ['verb', 'vonzat'], 'Nagyon hajt a jó jegyekre.', 'He\'s really hustling for good grades.', '[beszélt]'),
+  hu('rá van hajtva (vkire)', 'to be fixated on, chasing after someone', ['verb', 'vonzat'], 'Rá van hajtva arra a csajra.', 'He\'s totally fixated on that girl.', '[szleng] Milder cousin of "rányomul" — more "can\'t stop thinking about" than "coming on aggressively."'),
+  hu('szerepel vmiben', 'to appear, feature in something', ['verb', 'vonzat'], 'A neve szerepel a listában.', 'His name appears on the list.'),
+  hu('jól/rosszul szerepel', 'to perform well/poorly (exam, match, interview)', ['verb', 'phrase'], 'Jól szerepeltem a vizsgán.', 'I performed well on the exam.'),
+  hu('szereplő', 'character, participant', ['noun'], 'A film főszereplője ismert színész.', 'The film\'s main character is a well-known actor.'),
+  hu('szokott + ige', 'to usually, habitually do something', ['verb', 'phrase'], 'Reggelente futni szoktam.', 'I usually go running in the mornings.', 'Habitual-action construction ("szokott" + infinitive) — no single English equivalent, closest is "tend to" / "usually."'),
+  hu('hozzászokik vmihez', 'to get used to something', ['verb', 'vonzat'], 'Lassan hozzászoktam az új munkahelyemhez.', 'I\'m slowly getting used to my new job.'),
+  hu('rászokik vmire', 'to get into the habit of something (often a vice)', ['verb', 'vonzat'], 'Rászokott a dohányzásra.', 'He got into the habit of smoking.'),
+  hu('megszokik vmit', 'to grow accustomed to something', ['verb', 'vonzat'], 'Hamar megszoktam az időjárást.', 'I quickly grew accustomed to the weather.'),
+  hu('áll vmiből', 'to consist of something', ['verb', 'vonzat'], 'Miből áll a vizsga?', 'What does the exam consist of?'),
+  hu('jól áll vkinek vmi', 'something suits someone', ['verb', 'vonzat'], 'Nagyon jól áll neked ez a szín.', 'This color really suits you.'),
+  hu('hogy áll vmivel', 'how far along someone is with something', ['verb', 'phrase'], 'Hogy állsz a beadandóval?', 'How are you doing with the assignment?', '[beszélt]'),
 
   // ══════════════════════════════════════════════════════════
   // FRENCH — CORE VERBS A2 (50)

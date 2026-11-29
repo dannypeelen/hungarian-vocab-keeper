@@ -13,12 +13,6 @@ const LEGACY_KEY = 'vocab-keeper-cards';
 const LEGACY_STATS = 'vocab-keeper-stats';
 const CARD_KEY = (l: Language) => `vocab-keeper-cards-${l}`;
 const STAT_KEY = (l: Language) => `vocab-keeper-stats-${l}`;
-const SEED_VERSION_KEY = (l: Language) => `vocab-keeper-seed-version-${l}`;
-
-// Bump this whenever seed-data.ts changes (edits/removals to existing
-// cards, not just additions) so stored cards get replaced with the
-// latest seed content instead of silently keeping stale local copies.
-const SEED_VERSION = 1;
 
 function migrateIfNeeded() {
   if (typeof window === 'undefined') return;
@@ -47,19 +41,31 @@ function loadCards(lang: Language): VocabCard[] {
   if (typeof window === 'undefined') return [];
   const seedCards = SEED_CARDS.filter(c => c.language === lang);
   const raw = localStorage.getItem(CARD_KEY(lang));
-  const storedVersion = localStorage.getItem(SEED_VERSION_KEY(lang));
 
-  if (!raw || storedVersion !== String(SEED_VERSION)) {
+  if (!raw) {
     localStorage.setItem(CARD_KEY(lang), JSON.stringify(seedCards));
-    localStorage.setItem(SEED_VERSION_KEY(lang), String(SEED_VERSION));
     return seedCards;
   }
 
   const stored: VocabCard[] = JSON.parse(raw);
-  const storedWords = new Set(stored.map(c => c.targetWord));
-  const newCards = seedCards.filter(c => !storedWords.has(c.targetWord));
-  if (newCards.length === 0) return stored;
-  const merged = [...stored, ...newCards];
+  const seedByWord = new Map(seedCards.map(c => [c.targetWord, c]));
+
+  // Pull in content edits from seed-data.ts (wording, meaning, example, tags,
+  // notes) without touching a card's own progress (mastery, reviewCount,
+  // interval, dueDate, streak, id, createdAt). A card no longer present in
+  // the seed is left as-is rather than deleted.
+  const refreshed = stored.map(c => {
+    const seed = seedByWord.get(c.targetWord);
+    return seed
+      ? { ...c, nativeWord: seed.nativeWord, example: seed.example,
+          exampleTranslation: seed.exampleTranslation, tags: seed.tags, notes: seed.notes }
+      : c;
+  });
+
+  const knownWords = new Set(refreshed.map(c => c.targetWord));
+  const newCards = seedCards.filter(c => !knownWords.has(c.targetWord));
+  const merged = newCards.length ? [...refreshed, ...newCards] : refreshed;
+
   localStorage.setItem(CARD_KEY(lang), JSON.stringify(merged));
   return merged;
 }
