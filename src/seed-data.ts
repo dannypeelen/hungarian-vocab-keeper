@@ -7,6 +7,7 @@ function card(language: Language, targetWord: string, nativeWord: string, tags: 
     example, exampleTranslation, notes,
     createdAt: new Date().toISOString(),
     reviewCount: 0, correctCount: 0, streak: 0, mastery: 0, interval: 0,
+    ease: 1.5, graduated: false,
   };
 }
 

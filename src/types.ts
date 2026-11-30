@@ -17,8 +17,10 @@ export interface VocabCard {
   lastReviewed?: string;
   streak: number;
   mastery: number; // 0-100
-  interval: number; // SRS: days between reviews
-  dueDate?: string; // SRS: ISO date string
+  interval: number; // SRS: days between reviews, once graduated
+  ease: number; // SRS: ease factor, once graduated
+  graduated: boolean; // SRS: has this card ever been rated Good/Easy
+  dueDate?: string; // SRS: ISO date string, once graduated
 }
 
 export interface ReviewSession {

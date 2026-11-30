@@ -14,6 +14,14 @@ const LEGACY_STATS = 'vocab-keeper-stats';
 const CARD_KEY = (l: Language) => `vocab-keeper-cards-${l}`;
 const STAT_KEY = (l: Language) => `vocab-keeper-stats-${l}`;
 
+// ─── SRS tuning (Anki-style, kept small for frequent review) ──
+const STARTING_EASE = 1.5;
+const MIN_EASE = 1.15;
+const MAX_EASE = 2.3;
+const GRADUATE_INTERVAL_GOOD = 1; // days
+const GRADUATE_INTERVAL_EASY = 2; // days
+const LAPSE_INTERVAL = 1; // days, when a graduated card is rated "Again"
+
 function migrateIfNeeded() {
   if (typeof window === 'undefined') return;
   if (localStorage.getItem('vocab-keeper-migrated-v2')) return;
@@ -27,6 +35,8 @@ function migrateIfNeeded() {
         targetWord: (c.hungarian as string) ?? (c.targetWord as string) ?? '',
         nativeWord: (c.english as string) ?? (c.nativeWord as string) ?? '',
         interval: (c.mastery as number) > 70 ? 7 : (c.mastery as number) > 40 ? 3 : 1,
+        ease: STARTING_EASE,
+        graduated: ((c.correctCount as number) ?? 0) > 0,
         dueDate: (c.reviewCount as number) > 0 ? new Date().toISOString() : undefined,
       }));
       localStorage.setItem(CARD_KEY('hungarian'), JSON.stringify(migrated));
@@ -47,7 +57,14 @@ function loadCards(lang: Language): VocabCard[] {
     return seedCards;
   }
 
-  const stored: VocabCard[] = JSON.parse(raw);
+  const stored: VocabCard[] = (JSON.parse(raw) as VocabCard[]).map(c => ({
+    ...c,
+    ease: typeof c.ease === 'number' && c.ease > 0 ? c.ease : STARTING_EASE,
+    // Cards reviewed before "graduated" existed never looped same-day; treat
+    // any card that was ever rated Good/Easy as already graduated so past
+    // progress isn't thrown back into the learning queue.
+    graduated: typeof c.graduated === 'boolean' ? c.graduated : c.correctCount > 0,
+  }));
   const seedByWord = new Map(seedCards.map(c => [c.targetWord, c]));
 
   // Pull in content edits from seed-data.ts (wording, meaning, example, tags,
@@ -92,22 +109,70 @@ function defaultStats(): AppStats {
 }
 
 // ─── SRS ────────────────────────────────────────────────────
+// A card that is new, or has never been rated Good/Easy, stays "ungraduated":
+// it gets no dueDate and no interval, so it keeps reappearing in the same
+// day's session (handled by ReviewView's requeue) no matter how many times
+// it's rated Again/Hard. The first Good/Easy graduates it onto the
+// ease-factor schedule below, kept deliberately small for frequent review.
 function applyRating(card: VocabCard, rating: AnkiRating): Partial<VocabCard> {
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const curr = card.interval > 0 ? card.interval : 1;
-  let newInterval: number;
-  let masteryDelta: number;
   const isCorrect = rating >= 3;
-  switch (rating) {
-    case 1: newInterval = 1;                               masteryDelta = -Math.max(15, Math.round(card.mastery * 0.25)); break;
-    case 2: newInterval = Math.max(1, Math.ceil(curr * 1.2)); masteryDelta = -Math.max(5,  Math.round(card.mastery * 0.1));  break;
-    case 3: newInterval = curr <= 1 ? 3 : Math.ceil(curr * 2);  masteryDelta = Math.max(8,  Math.round(20 - card.mastery * 0.15)); break;
-    case 4: newInterval = curr <= 1 ? 7 : Math.ceil(curr * 3);  masteryDelta = Math.max(12, Math.round(25 - card.mastery * 0.15)); break;
+  const ease = card.ease > 0 ? card.ease : STARTING_EASE;
+
+  let newInterval = 0;
+  let newEase = ease;
+  let graduated = card.graduated;
+  let masteryDelta: number;
+
+  if (!card.graduated) {
+    switch (rating) {
+      case 1: masteryDelta = -Math.max(15, Math.round(card.mastery * 0.25)); break;
+      case 2: masteryDelta = -Math.max(5,  Math.round(card.mastery * 0.1));  break;
+      case 3: masteryDelta = Math.max(8,  Math.round(20 - card.mastery * 0.15)); break;
+      case 4: masteryDelta = Math.max(12, Math.round(25 - card.mastery * 0.15)); break;
+    }
+    if (isCorrect) {
+      graduated = true;
+      newInterval = rating === 4 ? GRADUATE_INTERVAL_EASY : GRADUATE_INTERVAL_GOOD;
+      if (rating === 4) newEase = Math.min(MAX_EASE, ease + 0.1);
+    }
+    // Again/Hard: stays ungraduated — interval 0, no dueDate, shown again today.
+  } else {
+    const curr = card.interval > 0 ? card.interval : GRADUATE_INTERVAL_GOOD;
+    switch (rating) {
+      case 1:
+        newEase = Math.max(MIN_EASE, ease - 0.2);
+        newInterval = LAPSE_INTERVAL;
+        masteryDelta = -Math.max(15, Math.round(card.mastery * 0.25));
+        break;
+      case 2:
+        newEase = Math.max(MIN_EASE, ease - 0.1);
+        newInterval = Math.max(1, Math.round(curr * 1.15));
+        masteryDelta = -Math.max(5, Math.round(card.mastery * 0.1));
+        break;
+      case 3:
+        newInterval = Math.max(curr + 1, Math.round(curr * ease));
+        masteryDelta = Math.max(8, Math.round(20 - card.mastery * 0.15));
+        break;
+      case 4:
+        newEase = Math.min(MAX_EASE, ease + 0.1);
+        newInterval = Math.max(curr + 1, Math.round(curr * newEase * 1.2));
+        masteryDelta = Math.max(12, Math.round(25 - card.mastery * 0.15));
+        break;
+    }
   }
-  const due = new Date(today); due.setDate(due.getDate() + newInterval);
+
+  let dueDate: string | undefined;
+  if (graduated) {
+    const due = new Date(today); due.setDate(due.getDate() + newInterval);
+    dueDate = due.toISOString();
+  }
+
   return {
     interval: newInterval,
-    dueDate: due.toISOString(),
+    ease: newEase,
+    graduated,
+    dueDate,
     mastery: Math.min(100, Math.max(0, card.mastery + masteryDelta)),
     reviewCount: card.reviewCount + 1,
     correctCount: card.correctCount + (isCorrect ? 1 : 0),
@@ -120,10 +185,11 @@ function buildSession(cards: VocabCard[], size: number, tagFilter: Tag | ''): Vo
   const now = new Date(); now.setHours(23, 59, 59, 999);
   let pool = [...cards];
   if (tagFilter) pool = pool.filter(c => c.tags.includes(tagFilter));
-  const due = pool.filter(c => c.dueDate && new Date(c.dueDate) <= now)
+  const due = pool.filter(c => c.graduated && c.dueDate && new Date(c.dueDate) <= now)
     .sort((a, b) => new Date(a.dueDate!).getTime() - new Date(b.dueDate!).getTime());
-  const newCards = pool.filter(c => c.reviewCount === 0).sort(() => Math.random() - 0.5);
-  return [...due, ...newCards].slice(0, size);
+  // New cards, and cards that have never been rated Good/Easy, repeat same-day.
+  const learning = pool.filter(c => !c.graduated).sort(() => Math.random() - 0.5);
+  return [...due, ...learning].slice(0, size);
 }
 
 // ─── Shared UI ──────────────────────────────────────────────
@@ -474,7 +540,7 @@ function AddView({ language, updateCards }: {
       id: uuidv4(), language, targetWord: target.trim(), nativeWord: native.trim(),
       example: ex.trim() || undefined, exampleTranslation: exT.trim() || undefined,
       notes: notes.trim() || undefined, tags,
-      createdAt: new Date().toISOString(), reviewCount: 0, correctCount: 0, streak: 0, mastery: 0, interval: 0,
+      createdAt: new Date().toISOString(), reviewCount: 0, correctCount: 0, streak: 0, mastery: 0, interval: 0, ease: 1.5, graduated: false,
     }, ...prev]);
     setTarget(''); setNative(''); setEx(''); setExT(''); setNotes(''); setTags([]);
     setAdded(a => a + 1);
@@ -570,11 +636,19 @@ function ReviewView({ cards, language, updateCards, updateStats }: {
     if (!session || done) return;
     const card = session[idx];
     const updates = applyRating(card, rating);
+    const updatedCard = { ...card, ...updates };
     updateCards(prev => prev.map(c => c.id === card.id ? { ...c, ...updates } : c));
     const isCorrect = rating >= 3;
     const nr = [...results, isCorrect];
     setResults(nr);
-    if (idx + 1 >= session.length) {
+
+    // Cards that haven't graduated (new, or never rated Good/Easy) go back
+    // onto the end of today's queue instead of being scheduled for later.
+    const requeue = !updatedCard.graduated;
+    if (requeue) setSession(s => s ? [...s, updatedCard] : s);
+    const total = session.length + (requeue ? 1 : 0);
+
+    if (idx + 1 >= total) {
       const cc = nr.filter(Boolean).length;
       updateStats(prev => {
         const today = new Date().toDateString();
@@ -583,14 +657,14 @@ function ReviewView({ cards, language, updateCards, updateStats }: {
         let streak = prev.currentStreak;
         if (last !== today) streak = last === yest ? streak + 1 : 1;
         return { ...prev,
-          totalReviews: prev.totalReviews + session.length,
+          totalReviews: prev.totalReviews + nr.length,
           totalCorrect: prev.totalCorrect + cc,
           sessionsCompleted: prev.sessionsCompleted + 1,
           currentStreak: streak,
           lastSessionDate: new Date().toISOString(),
           reviewHistory: [...prev.reviewHistory, {
-            date: new Date().toISOString(), total: session.length, correct: cc,
-            cards: session.map(c => c.id),
+            date: new Date().toISOString(), total: nr.length, correct: cc,
+            cards: [...session, ...(requeue ? [updatedCard] : [])].map(c => c.id),
           }].slice(-100),
         };
       });
@@ -625,8 +699,8 @@ function ReviewView({ cards, language, updateCards, updateStats }: {
   if (!session) {
     const now = new Date(); now.setHours(23, 59, 59, 999);
     const pool = tagFilter ? cards.filter(c => c.tags.includes(tagFilter)) : cards;
-    const dueCount = pool.filter(c => c.dueDate && new Date(c.dueDate) <= now).length;
-    const newCount = pool.filter(c => c.reviewCount === 0).length;
+    const dueCount = pool.filter(c => c.graduated && c.dueDate && new Date(c.dueDate) <= now).length;
+    const learningCount = pool.filter(c => !c.graduated).length;
     return (
       <div className="max-w-lg mx-auto text-center py-8">
         <div className="text-2xl mb-1">{meta.flag}</div>
@@ -634,7 +708,7 @@ function ReviewView({ cards, language, updateCards, updateStats }: {
         <div className="flex justify-center gap-4 mb-6">
           <span className="text-sm" style={{ color: 'var(--danger)' }}>{dueCount} due</span>
           <span className="text-sm" style={{ color: 'var(--text-tertiary)' }}>·</span>
-          <span className="text-sm" style={{ color: 'var(--accent)' }}>{newCount} new</span>
+          <span className="text-sm" style={{ color: 'var(--accent)' }}>{learningCount} new/learning</span>
         </div>
         <div className="space-y-4 mb-6">
           <Field label="Filter by tag">
@@ -657,7 +731,7 @@ function ReviewView({ cards, language, updateCards, updateStats }: {
           </Field>
         </div>
         <div className="text-xs mb-4" style={{ color: 'var(--text-tertiary)' }}>
-          Due cards first · then new cards · Space to flip · 1–4 to rate
+          Due cards first · new/learning cards repeat until you say Good · Space to flip · 1–4 to rate
         </div>
         <button onClick={start} disabled={pool.length === 0}
           className="px-6 py-2.5 rounded-lg text-sm font-medium text-white disabled:opacity-40"
@@ -871,7 +945,7 @@ function AllStatsView({ allCards, allStats, updateCards }: {
         {LANGUAGES.map(l => (
           <button key={l} onClick={() => {
             if (confirm(`Reset ${LANGUAGE_META[l].label} progress? Cards will be kept.`)) {
-              updateCards(l, prev => prev.map(c => ({ ...c, reviewCount: 0, correctCount: 0, streak: 0, mastery: 0, interval: 0, dueDate: undefined, lastReviewed: undefined })));
+              updateCards(l, prev => prev.map(c => ({ ...c, reviewCount: 0, correctCount: 0, streak: 0, mastery: 0, interval: 0, ease: 1.5, graduated: false, dueDate: undefined, lastReviewed: undefined })));
               saveStats(l, defaultStats());
               window.location.reload();
             }
@@ -985,7 +1059,7 @@ function LangStatsView({ lang, cards, stats, updateCards }: {
           style={{ background: 'var(--accent-light)', color: 'var(--accent)' }}>Export for Anki</button>
         <button onClick={() => {
           if (confirm(`Reset ${meta.label} review progress? Cards will be kept.`)) {
-            updateCards(prev => prev.map(c => ({ ...c, reviewCount: 0, correctCount: 0, streak: 0, mastery: 0, interval: 0, dueDate: undefined, lastReviewed: undefined })));
+            updateCards(prev => prev.map(c => ({ ...c, reviewCount: 0, correctCount: 0, streak: 0, mastery: 0, interval: 0, ease: 1.5, graduated: false, dueDate: undefined, lastReviewed: undefined })));
             saveStats(lang, defaultStats());
             window.location.reload();
           }
